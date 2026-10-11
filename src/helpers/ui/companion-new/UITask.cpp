@@ -10,6 +10,9 @@
 #ifndef AUTO_OFF_MILLIS
   #define AUTO_OFF_MILLIS     15000   // 15 seconds
 #endif
+#ifndef WAKE_DISPLAY_ON_MESSAGE
+  #define WAKE_DISPLAY_ON_MESSAGE 0
+#endif
 #define BOOT_SCREEN_MILLIS   3000   // 3 seconds
 
 #ifdef PIN_STATUS_LED
@@ -949,7 +952,7 @@ void UITask::onMessageRecv(mesh::Packet *pkt, const ContactInfo &from, uint8_t t
   setCurrScreen(msg_preview);
 
   if (_display != NULL) {
-    if (!_display->isOn() && !hasConnection()) {
+    if (!_display->isOn() && (WAKE_DISPLAY_ON_MESSAGE || !hasConnection())) {
       _display->turnOn(_node_prefs->ui_max_partial);
     }
     if (_display->isOn()) {
@@ -972,7 +975,7 @@ void UITask::onChannelMessageRecv(mesh::Packet *pkt, ChannelDetails& channel_det
   setCurrScreen(msg_preview);
 
   if (_display != NULL) {
-    if (!_display->isOn() && !hasConnection()) {
+    if (!_display->isOn() && (WAKE_DISPLAY_ON_MESSAGE || !hasConnection())) {
       _display->turnOn(_node_prefs->ui_max_partial);
     }
     if (_display->isOn()) {
