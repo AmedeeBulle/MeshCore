@@ -13,6 +13,7 @@ EnvironmentSensorManager sensors;
 
 DISPLAY_CLASS display;
 MomentaryButton user_btn(PIN_USER_BTN, 1000, true);
+UITask ui_task(&board, &display);
 
 bool radio_init() {
   fallback_clock.begin();
